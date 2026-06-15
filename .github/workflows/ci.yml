@@ -1,0 +1,18 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      # bazi C-backend crate'leri (brotlic, zstd-sys, mimalloc) cmake/cc ister
+      - run: sudo apt-get update && sudo apt-get install -y cmake
+      - name: build
+        run: cargo build --release --verbose
+      - name: test (robustness/fuzz harness dahil)
+        run: cargo test --release --verbose

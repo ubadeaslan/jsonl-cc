@@ -1,0 +1,26 @@
+[package]
+name = "vsk-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.vsk]
+path = ".."
+
+# Normal `cargo build`/`cargo test` (ust dizinde) bu paketi gormez — workspace
+# tanimli degil, cargo nested paketi yok sayar. Yalniz `cargo fuzz` kullanir.
+[[bin]]
+name = "decode"
+path = "fuzz_targets/decode.rs"
+test = false
+doc = false
+bench = false
+
+[profile.release]
+debug = 1

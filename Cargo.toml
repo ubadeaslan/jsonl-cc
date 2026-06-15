@@ -1,0 +1,27 @@
+[package]
+name = "vsk"
+version = "0.2.0"
+edition = "2021"
+description = "Structure-aware lossless compressor for JSONL (LLM transcripts & logs); byte-exact, library + CLI."
+license = "MIT"
+repository = "https://github.com/ubadeaslan/jsonl-cc"
+keywords = ["compression", "jsonl", "json", "bwt", "context-mixing"]
+categories = ["compression", "command-line-utilities"]
+
+[[bin]]
+name = "vsk"
+path = "src/main.rs"
+
+[dependencies]
+brotli = "8"
+brotlic = "0.8"
+zstd = "0.13"
+bzip2 = "0.6"
+rayon = "1.10"
+cdivsufsort = "2"
+mimalloc = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
